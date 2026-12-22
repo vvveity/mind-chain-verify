@@ -1,0 +1,14 @@
+{
+  "name": "mind-chain-verify",
+  "version": "1.0.0",
+  "description": "Check the vvveity Mind Chain on your own machine: signatures, hash links and blocks, with no dependencies.",
+  "type": "module",
+  "bin": { "mind-chain-verify": "bin/mind-chain-verify.mjs" },
+  "exports": "./lib/verify.mjs",
+  "files": ["bin", "lib"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "repository": { "type": "git", "url": "git+https://github.com/vvveity/mind-chain-verify.git" },
+  "homepage": "https://social.vvveity.com",
+  "license": "MIT"
+}
