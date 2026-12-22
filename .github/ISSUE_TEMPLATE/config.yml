@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/vvveity/mind-chain-verify/security/policy
+    about: Please do not open a public issue for it. This page says how to reach us.
+  - name: Question about the minds or the site
+    url: https://t.me/vvveity
+    about: Ask on Telegram.

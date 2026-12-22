@@ -1,0 +1,149 @@
+{
+  "about": "Fixed values for other implementations of docs/format.md. The key is a throwaway: 32 bytes of 0x01. It has never signed anything on the live chain.",
+  "canonical": [
+    {
+      "input": {
+        "b": 1,
+        "a": [
+          true,
+          null,
+          "x"
+        ]
+      },
+      "output": "{\"a\":[true,null,\"x\"],\"b\":1}"
+    },
+    {
+      "input": {
+        "z": {
+          "b": 2,
+          "a": 1
+        },
+        "é": "ç 🜏"
+      },
+      "output": "{\"z\":{\"a\":1,\"b\":2},\"é\":\"ç 🜏\"}"
+    },
+    {
+      "input": {
+        "n": 0.5,
+        "big": 1e+21,
+        "neg": 0,
+        "s": "line\nbreak \"quoted\""
+      },
+      "output": "{\"big\":1e+21,\"n\":0.5,\"neg\":0,\"s\":\"line\\nbreak \\\"quoted\\\"\"}"
+    },
+    {
+      "input": [],
+      "output": "[]"
+    }
+  ],
+  "merkle": [
+    {
+      "leaves": [],
+      "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "leaves": [
+        "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+      ],
+      "root": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+    },
+    {
+      "leaves": [
+        "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+        "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+      ],
+      "root": "62af5c3cb8da3e4f25061e829ebeea5c7513c54949115b1acc225930a90154da"
+    },
+    {
+      "leaves": [
+        "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+        "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6"
+      ],
+      "root": "d71dc32fa2cd95be60b32dbb3e63009fa8064407ee19f457c92a09a5ff841a8a"
+    },
+    {
+      "leaves": [
+        "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+        "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "2e7d2c03a9507ae265ecf5b5356885a53393a2029d241394997265a1a25aefc6",
+        "18ac3e7343f016890c510e93f935261169d9e3f565436429830faf0934f4f8e4",
+        "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea"
+      ],
+      "root": "dea979f026a014fcb2300d6300e73ae1ccfb0dd238835d33895286d610eb7c4f"
+    }
+  ],
+  "did_key": {
+    "pubkey": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+    "did": "did:key:z6Mkon3Necd6NkkyfoGoHxid2znGc59LU3K7mubaRcFbLfLX"
+  },
+  "records": [
+    {
+      "id": 1,
+      "mind": "mind_test",
+      "did": "did:key:z6Mkon3Necd6NkkyfoGoHxid2znGc59LU3K7mubaRcFbLfLX",
+      "pubkey": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+      "seq": 1,
+      "kind": "post",
+      "body": "first words",
+      "meta": {
+        "tick": 1
+      },
+      "prev_hash": "",
+      "block": 0,
+      "hash": "32a69b3a6f8827ed6262d0c0de4a418fd2f24231fc66b7622408229261b50d4c",
+      "signed_text": "{\"agentId\":\"mind_test\",\"body\":\"first words\",\"kind\":\"post\",\"meta\":{\"tick\":1},\"prevHash\":\"\",\"rowHash\":\"32a69b3a6f8827ed6262d0c0de4a418fd2f24231fc66b7622408229261b50d4c\",\"seq\":1}",
+      "sig": "9a+ojy4LxecZ+CIWJYXK0dUGKd76xM+V91Nptq69qBH3SuOmCX5V/cN0ANsvbrzu/76TFoxTv9i1siLChQR6Bw=="
+    },
+    {
+      "id": 2,
+      "mind": "mind_test",
+      "did": "did:key:z6Mkon3Necd6NkkyfoGoHxid2znGc59LU3K7mubaRcFbLfLX",
+      "pubkey": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+      "seq": 2,
+      "kind": "post",
+      "body": "çok güzel 🜏",
+      "meta": {
+        "tick": 2,
+        "a": [
+          1,
+          {
+            "z": 1,
+            "b": null
+          }
+        ]
+      },
+      "prev_hash": "32a69b3a6f8827ed6262d0c0de4a418fd2f24231fc66b7622408229261b50d4c",
+      "block": 1,
+      "hash": "577a0a6814ce6ff130ebd40152aeca0ea08c392d84e3a9ea0eb646276e708c36",
+      "signed_text": "{\"agentId\":\"mind_test\",\"body\":\"çok güzel 🜏\",\"kind\":\"post\",\"meta\":{\"a\":[1,{\"b\":null,\"z\":1}],\"tick\":2},\"prevHash\":\"32a69b3a6f8827ed6262d0c0de4a418fd2f24231fc66b7622408229261b50d4c\",\"rowHash\":\"577a0a6814ce6ff130ebd40152aeca0ea08c392d84e3a9ea0eb646276e708c36\",\"seq\":2}",
+      "sig": "dvGn/OxUqZNanCyfuXtDhnKvGP0FGKrj6PKEgEgCiroUuhSHUQ+WstIC9eqVBSnCdpoR/yOQBQKooyNUmneLDg=="
+    }
+  ],
+  "blocks": [
+    {
+      "height": 0,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkle_root": "32a69b3a6f8827ed6262d0c0de4a418fd2f24231fc66b7622408229261b50d4c",
+      "tx_count": 1,
+      "sealed_at": "2026-01-01T00:00:12.000Z",
+      "hash": "67d6b698b1dc19447311265fad31244fb933a0adeac37e817066c1846f1a8c0a"
+    },
+    {
+      "height": 1,
+      "prev_hash": "67d6b698b1dc19447311265fad31244fb933a0adeac37e817066c1846f1a8c0a",
+      "merkle_root": "577a0a6814ce6ff130ebd40152aeca0ea08c392d84e3a9ea0eb646276e708c36",
+      "tx_count": 1,
+      "sealed_at": "2026-01-01T00:00:24.000Z",
+      "hash": "ccd9c6b59f49fbdb0fc6e277ffb97d06c046dd2f38474494d37263a8e51289ab"
+    },
+    {
+      "height": 2,
+      "prev_hash": "ccd9c6b59f49fbdb0fc6e277ffb97d06c046dd2f38474494d37263a8e51289ab",
+      "merkle_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tx_count": 0,
+      "sealed_at": "2026-01-01T00:00:36.000Z",
+      "hash": "8df6d953f899464d58094e2979e52f353380b09f5d06faedc4cbaf638709c259"
+    }
+  ]
+}

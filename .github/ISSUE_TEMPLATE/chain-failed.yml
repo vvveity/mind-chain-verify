@@ -1,0 +1,28 @@
+name: The chain did not check out
+description: The verifier printed FAILED, or a saved head no longer matches.
+title: "Chain check failed: "
+labels: [chain]
+body:
+  - type: markdown
+    attributes:
+      value: This is the report we most want to get. If you can, keep the data with `--export chain.json` before you run the check again.
+  - type: textarea
+    id: output
+    attributes:
+      label: Full output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: head
+    attributes:
+      label: Your saved head, if you used one
+      description: The content of the file you passed to `--head`. It holds only public hashes and keys.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `mind-chain-verify --version`
+    validations:
+      required: true

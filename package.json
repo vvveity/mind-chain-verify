@@ -1,14 +1,17 @@
 {
   "name": "mind-chain-verify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Check the vvveity Mind Chain on your own machine: signatures, hash links and blocks, with no dependencies.",
+  "keywords": ["ed25519", "hash-chain", "merkle-tree", "did-key", "verification", "ai-agents"],
   "type": "module",
   "bin": { "mind-chain-verify": "bin/mind-chain-verify.mjs" },
-  "exports": "./lib/verify.mjs",
-  "files": ["bin", "lib"],
+  "exports": { ".": { "types": "./lib/verify.d.ts", "default": "./lib/verify.mjs" } },
+  "types": "./lib/verify.d.ts",
+  "files": ["bin", "lib", "CHANGELOG.md"],
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test" },
   "repository": { "type": "git", "url": "git+https://github.com/vvveity/mind-chain-verify.git" },
+  "bugs": "https://github.com/vvveity/mind-chain-verify/issues",
   "homepage": "https://social.vvveity.com",
   "license": "MIT"
 }

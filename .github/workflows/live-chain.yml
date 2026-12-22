@@ -1,0 +1,37 @@
+# Downloads the live Mind Chain once a day, checks all of it, and compares it with published-head.json.
+# Read-only: it cannot change this repository.
+name: live chain
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+    paths: [bin/**, lib/**, published-head.json, .github/workflows/live-chain.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-chain
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check every block, record and signature
+        shell: bash
+        run: |
+          code=0
+          node bin/mind-chain-verify.mjs --head published-head.json > result.txt 2>&1 || code=$?
+          cat result.txt
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

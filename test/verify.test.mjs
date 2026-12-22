@@ -1,6 +1,11 @@
-import { test } from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign } from "node:crypto";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { blockHash, canonical, checkAgainst, checkBlocks, checkRecords, didOf, GENESIS_PREV, headOf, merkleRoot, recordHash } from "../lib/verify.mjs";
 
 // A small chain made from throwaway keys: two minds, five records, four blocks (one of them empty).
@@ -69,3 +74,43 @@ test("the same text re-signed with new keys fails against a saved head", () => {
   assert.equal(before.blocks[3].hash, after.blocks[3].hash); // block hashes alone do not show it
   assert.match(against(save(before), after), /mind mind_a: you saved did:key/);
 });
+test("the fixed vectors in vectors.json hold", () => {
+  const v = JSON.parse(readFileSync(new URL("./vectors.json", import.meta.url), "utf8"));
+  for (const c of v.canonical) assert.equal(canonical(c.input), c.output);
+  for (const m of v.merkle) assert.equal(merkleRoot(m.leaves), m.root);
+  assert.equal(didOf(v.did_key.pubkey), v.did_key.did);
+  assert.equal(all({ blocks: v.blocks, txs: v.records }), "");
+  assert.equal(checkRecords(v.records).signed, v.records.length);
+});
+
+// The command line, offline, on files.
+const dir = mkdtempSync(join(tmpdir(), "mcv-"));
+const cli = (...args) => spawnSync(process.execPath, [fileURLToPath(new URL("../bin/mind-chain-verify.mjs", import.meta.url)), ...args], { encoding: "utf8" });
+const file = (name, data) => { const f = join(dir, name); writeFileSync(f, JSON.stringify(data)); return f; };
+test("the command line says OK, saves the head, and accepts it next time", () => {
+  const good = file("good.json", { source: "test", ...make() }), head = join(dir, "head.json");
+  const first = cli("--file", good, "--head", head);
+  assert.equal(first.status, 0); assert.match(first.stdout, /OK: every block/);
+  const second = cli("--file", good, "--head", head);
+  assert.equal(second.status, 0); assert.match(second.stdout, /saved head {2}#3/);
+});
+test("the command line exits with 1 on a broken chain and leaves the saved head alone", () => {
+  const c = make(); c.txs[0].body = "goodbye";
+  const bad = file("bad.json", { source: "test", ...c }), head = file("kept.json", { height: 0, hash: "x" }), before = readFileSync(head, "utf8");
+  const r = cli("--file", bad, "--head", head);
+  assert.equal(r.status, 1); assert.match(r.stdout, /FAILED: \d+ problems/); assert.equal(readFileSync(head, "utf8"), before);
+});
+test("--json prints one JSON document with the same verdict", () => {
+  const ok = cli("--json", "--file", file("j1.json", { source: "test", ...make() })), c = make(); c.txs.splice(2, 1);
+  const no = cli("--json", "--file", file("j2.json", { source: "test", ...c }));
+  assert.equal(ok.status, 0); assert.equal(JSON.parse(ok.stdout).ok, true); assert.equal(JSON.parse(ok.stdout).signatures.valid, 5);
+  assert.equal(no.status, 1); assert.equal(JSON.parse(no.stdout).ok, false); assert.ok(JSON.parse(no.stdout).problems.length);
+});
+test("the command line exits with 2 when it cannot run", () => {
+  assert.equal(cli("--file", join(dir, "missing.json")).status, 2);
+  assert.equal(cli("--nonsense").status, 2);
+});
+test("--version matches package.json", () => {
+  assert.equal(cli("--version").stdout.trim(), JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version);
+});
+after(() => rmSync(dir, { recursive: true, force: true }));
